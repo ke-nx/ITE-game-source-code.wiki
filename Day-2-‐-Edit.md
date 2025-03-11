@@ -24,10 +24,10 @@ screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Flappy Bird Clone")
 
 # Load Images
-background_img = pygame.image.load("city.webp")  # Replace with your background image
+background_img = pygame.image.load("city.webp") 
 background_img = pygame.transform.scale(background_img, (WIDTH, HEIGHT))
 
-bird_img = pygame.image.load("Flappy-Bird-Transparent-PNG.png")  # Replace with your bird image
+bird_img = pygame.image.load("Flappy-Bird-Transparent-PNG.png") 
 bird_img = pygame.transform.scale(bird_img, (40, 30))
 
 # Game Variables
@@ -45,10 +45,10 @@ def generate_pipe():
 
 # Main Game Loop
 clock = pygame.time.Clock()
-generate_pipe()  # Generate first pipe
+generate_pipe() 
 
 while running:
-    screen.blit(background_img, (0, 0))  # Draw Background
+    screen.blit(background_img, (0, 0)) 
 
     # Event Handling
     for event in pygame.event.get():
@@ -56,7 +56,7 @@ while running:
             running = False
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_SPACE:
-                bird_velocity = JUMP_STRENGTH  # Bird jumps
+                bird_velocity = JUMP_STRENGTH  
 
     # Bird Movement
     bird_velocity += GRAVITY
@@ -67,7 +67,7 @@ while running:
 
     # Pipe Movement
     for pipe in pipes:
-        pipe[0] -= PIPE_SPEED  # Move pipes left
+        pipe[0] -= PIPE_SPEED  
 
     # Generate new pipes
     if pipes[-1][0] < WIDTH - 200:
@@ -75,15 +75,14 @@ while running:
 
     # Draw Pipes
     for pipe in pipes:
-        pygame.draw.rect(screen, GREEN, (pipe[0], 0, PIPE_WIDTH, pipe[1]))  # Top pipe
-        pygame.draw.rect(screen, GREEN, (pipe[0], pipe[1] + PIPE_GAP, PIPE_WIDTH, HEIGHT))  # Bottom pipe
+        pygame.draw.rect(screen, GREEN, (pipe[0], 0, PIPE_WIDTH, pipe[1]))  
+        pygame.draw.rect(screen, GREEN, (pipe[0], pipe[1] + PIPE_GAP, PIPE_WIDTH, HEIGHT)) 
 
     # Collision Detection
     for pipe in pipes:
         if (BIRD_X < pipe[0] + PIPE_WIDTH and BIRD_X + 40 > pipe[0]):
             if bird_y < pipe[1] or bird_y + 30 > pipe[1] + PIPE_GAP:
-                running = False  # Collision detected
-
+                running = False 
     # Remove Off-Screen Pipes
     pipes = [pipe for pipe in pipes if pipe[0] > -PIPE_WIDTH]
 
