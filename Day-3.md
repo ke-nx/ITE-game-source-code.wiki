@@ -14,17 +14,17 @@ PIPE_WIDTH = 70
 WHITE = (255, 255, 255)
 GREEN = (0, 255, 0)
 BLACK = (0, 0, 0)
-HIGHLIGHT = (255, 0, 0)  # Highlight color for selected difficulty
+HIGHLIGHT = (255, 0, 0) 
 
 # Create Game Window
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Flappy Bird Clone")
 
 # Load Images
-background_img = pygame.image.load("city.webp")  # Replace with your background image
+background_img = pygame.image.load("city.webp")  
 background_img = pygame.transform.scale(background_img, (WIDTH, HEIGHT))
 
-bird_img = pygame.image.load("Flappy-Bird-Transparent-PNG.png")  # Replace with your bird image
+bird_img = pygame.image.load("Flappy-Bird-Transparent-PNG.png")  
 bird_img = pygame.transform.scale(bird_img, (40, 30))
 
 # Font
@@ -67,15 +67,15 @@ def select_difficulty():
 select_difficulty()
 
 # Set game variables based on selected difficulty
-if difficulty_index == 0:  # Easy Mode
+if difficulty_index == 0:  
     gravity = 0.6
     pipe_speed = 2
     pipe_gap = 180
-elif difficulty_index == 1:  # Medium Mode
+elif difficulty_index == 1: 
     gravity = 0.9
     pipe_speed = 3
     pipe_gap = 150
-else:  # Hard Mode
+else:  
     gravity = 1.2
     pipe_speed = 4
     pipe_gap = 120
@@ -91,14 +91,14 @@ running = True
 # Function to Generate New Pipes
 def generate_pipe():
     pipe_height = random.randint(100, 400)
-    pipes.append([WIDTH, pipe_height])  # Store as a list (mutable), not tuple
+    pipes.append([WIDTH, pipe_height])  
 
 # Main Game Loop
 clock = pygame.time.Clock()
-generate_pipe()  # Generate first pipe
+generate_pipe()  
 
 while running:
-    screen.blit(background_img, (0, 0))  # Draw Background
+    screen.blit(background_img, (0, 0)) 
 
     # Event Handling
     for event in pygame.event.get():
@@ -106,8 +106,7 @@ while running:
             running = False
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_SPACE:
-                bird_velocity = JUMP_STRENGTH  # Bird jumps
-
+                bird_velocity = JUMP_STRENGTH 
     # Bird Movement
     bird_velocity += gravity
     bird_y += bird_velocity
@@ -117,7 +116,7 @@ while running:
 
     # Pipe Movement
     for pipe in pipes:
-        pipe[0] -= pipe_speed  # Move pipes left
+        pipe[0] -= pipe_speed 
 
     # Generate new pipes if list is not empty
     if pipes and pipes[-1][0] < WIDTH - 200:
@@ -125,14 +124,14 @@ while running:
 
     # Draw Pipes
     for pipe in pipes:
-        pygame.draw.rect(screen, GREEN, (pipe[0], 0, PIPE_WIDTH, pipe[1]))  # Top pipe
-        pygame.draw.rect(screen, GREEN, (pipe[0], pipe[1] + pipe_gap, PIPE_WIDTH, HEIGHT))  # Bottom pipe
-
-    # Collision Detection
+        pygame.draw.rect(screen, GREEN, (pipe[0], 0, PIPE_WIDTH, pipe[1])) 
+        pygame.draw.rect(screen, GREEN, (pipe[0], pipe[1] + pipe_gap, PIPE_WIDTH, HEIGHT)) 
+   
+ # Collision Detection
     for pipe in pipes:
         if BIRD_X < pipe[0] + PIPE_WIDTH and BIRD_X + 40 > pipe[0]: 
             if bird_y < pipe[1] or bird_y + 30 > pipe[1] + pipe_gap:
-                running = False  # Collision detected
+                running = False  
 
     # Remove Off-Screen Pipes
     pipes = [pipe for pipe in pipes if pipe[0] > -PIPE_WIDTH]
